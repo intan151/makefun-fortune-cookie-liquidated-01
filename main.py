@@ -10,12 +10,15 @@ import os
 FORTUNE = "Your next trade will be brilliant \u2014 the market has kindly scheduled it for after your margin call."
 
 def main():
-    assert 1 <= len(FORTUNE) <= 160, f"fortune is {len(FORTUNE)} chars"
-    assert len(FORTUNE.split()) <= 20, f"fortune is {len(FORTUNE.split())} words"
-    assert "\n" not in FORTUNE
+    text = FORTUNE.strip()
+    assert "  " not in text, "fortune has a double space"
+    assert text.endswith("."), "fortune must end with a full stop"
+    assert 1 <= len(text) <= 160, f"fortune is {len(text)} chars"
+    assert len(text.split()) <= 20, f"fortune is {len(text.split())} words"
+    assert "\n" not in text
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(FORTUNE)
+        f.write(text)
 
 if __name__ == "__main__":
     main()
